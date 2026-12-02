@@ -27,7 +27,7 @@ The production HTML is generated at build time and hydrated in the browser. The 
 
 ## Brand media
 
-The sample uses the original public image URLs for the two founder photos and nine Instagram covers, plus the original X mark. The hero uses an original SVG vehicle illustration with CSS motion. The repository contains the logo mark and OFL-licensed fonts. The photo files and reel videos are served by the original site and Instagram. The written copy, founder descriptions and claims were sourced from the agency’s public site.
+The sample uses the original public image URLs for the two founder photos and nine Instagram covers, plus the original X mark. The hero uses an original SVG animation that follows a piece of content from script to audience reach. The repository contains the logo mark and OFL-licensed fonts. The photo files and reel videos are served by the original site and Instagram. The written copy, founder descriptions and claims were sourced from the agency’s public site.
 
 Before public release, obtain permission to use the mark and media, then host approved copies on your asset CDN or put them in `public/media/`. Set `VITE_MEDIA_BASE=/media` for local assets. Keep the original file paths relative to that base:
 

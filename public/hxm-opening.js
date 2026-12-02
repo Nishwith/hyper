@@ -1,7 +1,7 @@
 try {
   if (!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches &&
-      !sessionStorage.getItem('hxm-opening-v1')) {
-    sessionStorage.setItem('hxm-opening-v1', '1')
+      !sessionStorage.getItem('hxm-opening-v2')) {
+    sessionStorage.setItem('hxm-opening-v2', '1')
     document.documentElement.dataset.hxmIntro = 'brand'
     setTimeout(() => {
       if (document.querySelector('[data-opening-ready]')) return

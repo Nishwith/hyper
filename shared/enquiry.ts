@@ -69,7 +69,7 @@ export function validateEnquiry(input: unknown): { data: Enquiry; errors: FieldE
   if (data.instagram && (data.instagram.length > 300 || !validInstagram(data.instagram))) errors.instagram = 'Enter an Instagram profile link starting with https://.'
   if (!industries.includes(data.industry)) errors.industry = 'Select your industry.'
   if (!data.services.length || rawServices.some(service => typeof service !== 'string' || !enquiryServices.includes(service))) errors.services = 'Choose at least one service from the list.'
-  if (!data.challenge || data.challenge.length > 2000) errors.challenge = 'Tell us your biggest challenge (up to 2,000 characters).'
+  if (!data.challenge) errors.challenge = 'Tell us your biggest challenge.'
   if (data.reels && !reelOptions.includes(data.reels)) errors.reels = 'Select a volume from the list.'
   if (data.budget && !budgets.includes(data.budget)) errors.budget = 'Select a budget from the list.'
   if (data.timeline && !timelines.includes(data.timeline)) errors.timeline = 'Select a timeline from the list.'

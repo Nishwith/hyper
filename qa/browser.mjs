@@ -107,9 +107,7 @@ async function assertWhatsApp(page, isHome) {
 
 async function assertHeroClearance(page) {
   const overlap = await page.evaluate(() => {
-    const outline = document.querySelector('.blueprint-silhouette')
-    const car = outline.getBoundingClientRect()
-    const matrix = outline.getScreenCTM().inverse()
+    const artwork = document.querySelector('.hero-art').getBoundingClientRect()
     const texts = Array.from(document.querySelectorAll('.hero .eyebrow,.hero h1,.hero-copy,.hero-actions a'))
     return texts.filter(element => {
       const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT)
@@ -118,18 +116,14 @@ async function assertHeroClearance(page) {
         range.selectNodeContents(walker.currentNode)
         for (const rect of range.getClientRects()) {
           if (rect.width <= 1) continue
-          for (let y = Math.max(rect.top, car.top); y < Math.min(rect.bottom, car.bottom); y += 3) {
-            for (let x = Math.max(rect.left, car.left); x < Math.min(rect.right, car.right); x += 3) {
-              const point = new DOMPoint(x, y).matrixTransform(matrix)
-              if (outline.isPointInFill(point) || outline.isPointInStroke(point)) return true
-            }
-          }
+          if (rect.right > artwork.left + 1 && rect.left < artwork.right - 1 &&
+              rect.bottom > artwork.top + 1 && rect.top < artwork.bottom - 1) return true
         }
       }
       return false
     }).map(element => element.textContent.trim())
   })
-  assert.deepEqual(overlap, [], 'The vehicle sits clear of the hero text and actions')
+  assert.deepEqual(overlap, [], 'The journey sits clear of the hero text and actions')
 }
 
 async function sampleMobileMotion(page) {
@@ -139,11 +133,12 @@ async function sampleMobileMotion(page) {
     await page.emulateMedia({ reducedMotion: 'no-preference' })
     await page.reload({ waitUntil: 'domcontentloaded' })
     await ready(page)
-    await page.waitForFunction(() => getComputedStyle(document.querySelector('.blueprint-trails')).animationPlayState === 'running')
+    await page.waitForFunction(() => document.querySelector('[data-journey-running]'))
+    await page.getByRole('button', { name: 'Shoot', exact: true }).click()
     const result = await page.evaluate(() => new Promise(resolve => {
       const frames = []
-      const rotor = document.querySelector('.blueprint-rotor')
-      const initialAngle = getComputedStyle(rotor).transform
+      const focusRing = document.querySelector('.journey-focus')
+      const initialAngle = getComputedStyle(focusRing).transform
       let first
       let previous
       const frame = time => {
@@ -154,11 +149,11 @@ async function sampleMobileMotion(page) {
         frames.sort((a, b) => a - b)
         const percentile = value => Math.round(frames[Math.floor((frames.length - 1) * value)] * 10) / 10
         resolve({ cpuThrottle: 4, frames: frames.length, medianMs: percentile(.5), p95Ms: percentile(.95), maxMs: percentile(1),
-          wheelsMoved: getComputedStyle(rotor).transform !== initialAngle })
+          focusRingMoved: getComputedStyle(focusRing).transform !== initialAngle })
       }
       requestAnimationFrame(frame)
     }))
-    assert.equal(result.wheelsMoved, true, 'Wheel rotation advances in mobile emulation')
+    assert.equal(result.focusRingMoved, true, 'Lens rotation advances in mobile emulation')
     return result
   } finally {
     await client.send('Emulation.setCPUThrottlingRate', { rate: 1 })
@@ -193,7 +188,7 @@ try {
     await page.goto(base.href, { waitUntil: 'domcontentloaded' })
     await ready(page)
     assert.equal(await page.locator('.hero-art img').count(), 0)
-    assert.ok(await page.locator('.hero-blueprint').isVisible())
+    assert.ok(await page.locator('.journey-svg').isVisible())
     const measurement = await sizeAndOverflow(page, 'local')
     measurements.push(measurement)
     assert.equal(measurement.overflow, 0, width + ' home overflow')
@@ -207,7 +202,7 @@ try {
     await assertWhatsApp(page, true)
     assert.equal(await page.locator('.marquee button').count(), 0)
     assert.equal(await page.locator('.marquee-track').evaluate(element => getComputedStyle(element).animationName), 'none')
-    assert.equal(await page.locator('.blueprint-rotor').first().evaluate(element => getComputedStyle(element).animationName), 'none')
+    assert.equal(await page.locator('.journey-cursor').first().evaluate(element => getComputedStyle(element).animationName), 'none')
     await page.emulateMedia({ reducedMotion: 'no-preference' })
     await screenshot(page, 'home-' + width + 'x' + height + '.jpg')
 

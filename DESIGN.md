@@ -28,16 +28,18 @@ Audited 30 November 2026. The live homepage and enquiry route were inspected in 
 
 ## Refinement
 
-**Visual thesis.** Navy and paper typography frame a faceted blue-violet coupe, using the supplied image as reference for the low roofline, panel geometry and narrow highlights.
+**Visual thesis.** Navy and paper typography frame a blue-violet production workflow drawn with fine technical lines, precise interfaces, and a recurring coastal scene.
 
 **Content plan.** Keep the source sequence and names. Introduce the agency, explain its approach and services, show work and the people behind it, describe the process, then offer contact and the enquiry route.
 
-**Interaction thesis.** Draw the HXM diagonals first, then let the vehicle settle as the wheels decelerate, air streaks drift and a light sweep crosses the body. Use a continuous marquee, a slow portrait shift and small hover responses elsewhere.
+**Interaction thesis.** The X extends into the script frame. Shared outlines connect writing, shooting, editing, publishing and audience reach, while individual tools move within each scene. The marquee, portrait shift and hover responses continue elsewhere.
 
-The hero reserves space for the actual navigation and marquee heights using `100svh`. It scales display type and spacing at short laptop heights and grows with the content if needed. The custom SVG sits to the right on wide screens and occupies its own row at 900 px and below. Its entrance combines a technical grid, HXM-inspired diagonals, two rotating wheel assemblies, a brief silhouette trace and an edge-light sweep. Most layers animate transforms and opacity. The line traces draw once, and the animation pauses while the artwork is offscreen. The original text, outline, mark and display gradient retain the source identity.
+The hero reserves space for the navigation and marquee with `100svh`. The SVG sits to the right above 900 px and has its own row at smaller widths. Two shared paths morph the document and its storyboard into the camera body and viewfinder, through the editing workstation, into the portrait screen, and finally into the audience diagram. The same scene recurs as a storyboard, camera preview, timeline footage, and vertical post. The Reach diagram uses abstract signals without numerical claims. Its final transition briefly forms the branded X.
+
+The stage controls support manual selection and pause. The timeline and SVG details stop while the graphic is offscreen, while the tab is hidden, or when paused. Reduced motion disables autoplay and keeps manual selection available.
 
 Services use the original contiguous grid, editorial labels and oversized 01–06 figures. An inset rule expands and the numbers gain a partial gradient fill on hover. Founder cards preserve the 4:5 frames and original portraits, with fine corner rules, a slow zoom and a navy overlay beneath the text. The closing section uses a large X, a two-line headline and an accent rule to give the enquiry and WhatsApp actions a clear place above the original contacts.
 
-The opening traces the original X mark at the centre of the viewport. Its four arms lengthen into sampled segments of the actual vehicle outline, using the rendered SVG transform to land at each screen size. Wheel rings and technical guides join the trace before the homepage appears. The original wheel, lighting and airflow layers continue through the reveal. The sequence runs once per session and skips for reduced motion, deep links, and unavailable session storage. Escape and a timeout release the overlay.
+The 2.1-second opening traces the original X mark at the centre of the viewport. Its arms lengthen into sampled segments of the rendered Script document, with the storyboard and technical guides following before the homepage appears. The sequence runs once per tab session and skips for reduced motion, deep links and unavailable session storage. Escape and a timeout release the overlay.
 
 Portfolio covers retain their 9:16 frames and native scroll-snap rail with touch, buttons and keyboard input. Navigation collapses at 860 px and enquiry fields move to a single column at 560 px. Focusing the marquee and pressing Space toggles its motion. Reduced-motion mode offers a static, manually scrollable ticker and still artwork. The fixed WhatsApp link uses safe-area insets and occupies no layout space. The enquiry page preserves the source questions, choices and consent, with the visible field set limited to the current step. [WhatsApp glyph source](https://icons.getbootstrap.com/icons/whatsapp/)

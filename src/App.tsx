@@ -57,13 +57,13 @@ function Home() {
       <SiteHeader />
       <main id="main-content" tabIndex={-1}>
         <section id="top" className="hero" aria-labelledby="hero-title" tabIndex={-1}>
-          <HeroArtwork />
           <div className="shell hero-inner">
             <Eyebrow>Creative marketing agency &amp; personal branding</Eyebrow>
             <h1 id="hero-title"><span>We make brands</span>{' '}<span className="outline">impossible</span>{' '}<span>to <em className="gradient">ignore.</em></span></h1>
             <p className="hero-copy">Strategy meets creativity. We help businesses and founders build brands people notice, remember and trust.</p>
             <div className="hero-actions"><a className="button" href="/enquire/">Enquire now</a><a className="button ghost" href="#feed">See our work</a></div>
           </div>
+          <HeroArtwork />
         </section>
         <Marquee />
 

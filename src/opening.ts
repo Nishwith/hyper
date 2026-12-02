@@ -14,7 +14,7 @@ export function playOpening() {
   const html = document.documentElement
   if (html.dataset.hxmIntro !== 'brand') return
   const root = document.getElementById('root')
-  const outline = document.querySelector<SVGPathElement>('.blueprint-silhouette')
+  const outline = document.querySelector<SVGPathElement>('[data-opening-contour]')
   if (!root || !outline) {
     delete html.dataset.hxmIntro
     return
@@ -48,20 +48,18 @@ export function playOpening() {
   svg.append(center)
   document.body.append(svg)
   root.inert = true
-  outline.closest('.hero-art')?.setAttribute('data-opening-handoff', '')
 
   const contourLength = outline.getTotalLength()
   const contour = logoLines.map((_, arm) =>
     Array.from({ length: steps + 1 }, (_, point) =>
       outline.getPointAtLength(contourLength * (arm + point / steps) / 4)))
-  // Use the existing wheel geometry so the trace lands on the real illustration.
-  const wheels = [...document.querySelectorAll<SVGGElement>('.blueprint-wheel')].map(wheel => {
-    const ring = document.createElementNS(NS, 'circle')
-    ring.setAttribute('stroke', 'url(#opening-ink)')
-    ring.setAttribute('pathLength', '1')
-    svg.append(ring)
-    return { wheel, ring }
-  })
+  const storyboard = outline.ownerSVGElement?.querySelector<SVGPathElement>('.journey-window')
+  const panelTrace = document.createElementNS(NS, 'path')
+  panelTrace.setAttribute('stroke', 'url(#opening-ink)')
+  panelTrace.setAttribute('pathLength', '1')
+  panelTrace.setAttribute('stroke-width', '1')
+  panelTrace.setAttribute('d', storyboard?.getAttribute('d') ?? '')
+  svg.append(panelTrace)
 
   const preference = matchMedia('(prefers-reduced-motion: reduce)')
   const start = performance.now()
@@ -96,13 +94,13 @@ export function playOpening() {
     const logoScale = Math.min(innerWidth, innerHeight) < 600 ? .55 : .69
     const cx = svg.clientWidth / 2
     const cy = svg.clientHeight / 2
-    const join = new DOMPoint(535, 249).matrixTransform(matrix)
+    const join = new DOMPoint(341, 201).matrixTransform(matrix)
     glow.setAttribute('cx', String(mix(cx, join.x, transit)))
     glow.setAttribute('cy', String(mix(cy, join.y, transit)))
     glow.setAttribute('opacity', String(smooth(elapsed / 410) * (1 - transit)))
-    const left = new DOMPoint(36, 424).matrixTransform(matrix)
-    const right = new DOMPoint(970, 424).matrixTransform(matrix)
-    const top = new DOMPoint(246, 170).matrixTransform(matrix)
+    const left = new DOMPoint(159, 324).matrixTransform(matrix)
+    const right = new DOMPoint(652, 324).matrixTransform(matrix)
+    const top = new DOMPoint(523, 89).matrixTransform(matrix)
     guides.setAttribute('d', `M${left.x},${left.y}H${mix(left.x, right.x, transit)} M${top.x},${top.y}V${mix(top.y,left.y,transit)}`)
     guides.setAttribute('opacity', String(transit * .47))
     center.setAttribute('cx', String(mix(cx, join.x, transit)))
@@ -129,17 +127,11 @@ export function playOpening() {
       path.setAttribute('stroke-width', String(mix((l ? 2.5 : 7) * logoScale, l ? .7 : 1.65, transit)))
       path.setAttribute('opacity', String(stroke * (l ? 1 - transit * .88 : 1)))
     }))
-    for (const { wheel, ring } of wheels) {
-      const transform = wheel.getScreenCTM()
-      if (!transform) continue
-      const progress = smooth((elapsed - 1040) / 355)
-      ring.setAttribute('cx', String(transform.e))
-      ring.setAttribute('cy', String(transform.f))
-      ring.setAttribute('r', String(63 * Math.hypot(transform.a, transform.b)))
-      ring.setAttribute('stroke-width', '1.2')
-      ring.setAttribute('stroke-dasharray', `${progress} 1`)
-      ring.setAttribute('opacity', String(progress))
-    }
+    const panelProgress = smooth((elapsed - 1080) / 400)
+    panelTrace.setAttribute('transform', `matrix(${matrix.a} ${matrix.b} ${matrix.c} ${matrix.d} ${matrix.e} ${matrix.f})`)
+    panelTrace.setAttribute('stroke-width', String(1.1 / Math.hypot(matrix.a, matrix.b)))
+    panelTrace.setAttribute('stroke-dasharray', `${panelProgress} 1`)
+    panelTrace.setAttribute('opacity', String(panelProgress * .85))
     frame = requestAnimationFrame(draw)
   }
   svg.setAttribute('data-opening-ready', '')

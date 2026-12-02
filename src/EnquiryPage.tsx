@@ -198,8 +198,8 @@ function EnquiryForm() {
     return field(name, label, describedBy => <select id={name} name={name} value={answers[name]} onChange={event => change(name, event.target.value)} required={label.endsWith('*')} aria-invalid={!!errors[name]} aria-describedby={describedBy}><option value="" disabled={label.endsWith('*')}>{hint}</option>{options.map(item => <option key={item}>{item}</option>)}</select>)
   }
 
-  function textarea(name: StringField, label: string, placeholder: string) {
-    return field(name, label, describedBy => <textarea id={name} name={name} rows={3} value={answers[name]} onChange={event => change(name, event.target.value)} maxLength={2000} placeholder={placeholder} required={label.endsWith('*')} aria-invalid={!!errors[name]} aria-describedby={describedBy} />, true)
+  function textarea(name: StringField, label: string, placeholder: string, maxLength?: number) {
+    return field(name, label, describedBy => <textarea id={name} name={name} rows={3} value={answers[name]} onChange={event => change(name, event.target.value)} maxLength={maxLength} placeholder={placeholder} required={label.endsWith('*')} aria-invalid={!!errors[name]} aria-describedby={describedBy} />, true)
   }
 
   return <section className="form-panel" aria-labelledby="project-enquiry">
@@ -245,7 +245,7 @@ function EnquiryForm() {
             <fieldset className="choice-group full"><legend>When are you planning to start?</legend><div className="choices">
               {timelines.map(timeline => <label className="choice" key={timeline}><input name="timeline" type="radio" value={timeline} checked={answers.timeline === timeline} onChange={() => change('timeline', timeline)} /><span>{timeline}</span></label>)}
             </div></fieldset>
-            {textarea('extra', 'Anything else we should know? (Optional)', 'Share your vision, goals, launch date or references…')}
+            {textarea('extra', 'Anything else we should know? (Optional)', 'Share your vision, goals, launch date or references…', 2000)}
             <div className="full">
               <label className="consent"><input name="consent" type="checkbox" checked={answers.consent} required aria-invalid={!!errors.consent} aria-describedby={errors.consent ? 'consent-error' : undefined} onChange={event => change('consent', event.target.checked)} /><span>I agree that HyperdriveX Media may contact me about this enquiry. *</span></label>
               {errors.consent && <p className="field-error" id="consent-error">{errors.consent}</p>}
